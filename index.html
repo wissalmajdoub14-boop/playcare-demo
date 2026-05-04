@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wobbly Toys — Play Every Day!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --yellow: #FFD93D;
+  --orange: #FF6B35;
+  --red: #FF4D6D;
+  --blue: #4CC9F0;
+  --green: #06D6A0;
+  --purple: #9B5DE5;
+  --pink: #FF99C8;
+  --cream: #FFFBF0;
+  --dark: #1A0A2E;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FFD93D' stroke='%23FF6B35' stroke-width='3'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+.bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.shape { position: absolute; border-radius: 50%; opacity: 0.07; animation: floaty 8s ease-in-out infinite; }
+.shape:nth-child(1) { width:300px;height:300px;background:var(--purple);top:-80px;left:-80px;animation-delay:0s; }
+.shape:nth-child(2) { width:200px;height:200px;background:var(--orange);top:30%;right:-60px;animation-delay:2s; }
+.shape:nth-child(3) { width:250px;height:250px;background:var(--blue);bottom:20%;left:-60px;animation-delay:4s; }
+.shape:nth-child(4) { width:180px;height:180px;background:var(--green);bottom:-40px;right:20%;animation-delay:1s; }
+
+@keyframes floaty { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-30px) rotate(10deg)} }
+
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: var(--dark);
+  padding: 0 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  box-shadow: 0 4px 0 var(--yellow);
+}
+
+.logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 32px; color: var(--yellow);
+  letter-spacing: 1px;
+  display: flex; align-items: center; gap: 10px;
+}
+.logo .dot { color: var(--orange); }
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--yellow); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+nav ul { display:flex; gap:1.5rem; list-style:none; }
+nav ul a { text-decoration:none; font-size:15px; font-weight:700; color:rgba(255,255,255,0.7); transition:color 0.2s; letter-spacing:0.5px; }
+nav ul a:hover { color:var(--yellow); }
+
+.nav-btn {
+  background: var(--yellow); color: var(--dark);
+  font-family: 'Fredoka One', cursive; font-size: 16px;
+  padding: 10px 24px; border-radius: 100px; border: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: transform 0.15s, background 0.2s;
+  box-shadow: 0 4px 0 #c9a800;
+}
+.nav-btn:hover { transform:translateY(-2px); background:var(--orange); box-shadow:0 4px 0 #c94400; color:white; }
+.nav-btn:active { transform:translateY(2px); box-shadow:none; }
+
+.hero {
+  min-height: 90vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 4rem 4rem 4rem 5rem;
+  position: relative; z-index: 1; overflow: hidden;
+}
+.hero::before {
+  content:''; position:absolute;
+  width:700px; height:700px; border-radius:50%;
+  background:radial-gradient(circle,#FFD93D33 0%,transparent 70%);
+  top:-200px; right:-200px; z-index:0;
+}
+.hero-left { position:relative; z-index:2; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--purple); color: white;
+  font-size: 13px; font-weight: 800;
+  padding: 7px 16px; border-radius: 100px; margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+  animation: bounce-in 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes bounce-in { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(52px,7vw,88px);
+  line-height: 1.0; color: var(--dark); margin-bottom: 1.5rem;
+  animation: slide-up 0.7s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes slide-up { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+h1 .word-fun { color:var(--orange); position:relative; }
+h1 .word-fun::after {
+  content:''; position:absolute;
+  bottom:4px; left:0; right:0; height:8px;
+  background:var(--yellow); z-index:-1; border-radius:4px; transform:rotate(-1deg);
+}
+h1 .word-play { color:var(--purple); }
+
+.hero-desc {
+  font-size:19px; color:#555; font-weight:600;
+  max-width:440px; margin-bottom:2.5rem; line-height:1.7;
+  animation: slide-up 0.7s 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.hero-actions {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation: slide-up 0.7s 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.btn-big {
+  font-family:'Fredoka One',cursive; font-size:20px;
+  padding:16px 36px; border-radius:100px; border:none; cursor:pointer;
+  display:flex; align-items:center; gap:10px;
+  transition:transform 0.15s;
+  box-shadow:0 6px 0 rgba(0,0,0,0.15);
+}
+.btn-big:hover { transform:translateY(-3px); }
+.btn-big:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,0.15); }
+.btn-orange { background:var(--orange); color:white; }
+.btn-outline { background:white; color:var(--dark); border:3px solid var(--dark); box-shadow:0 6px 0 var(--dark); }
+.btn-outline:hover { background:var(--yellow); }
+
+.hero-right { position:relative; z-index:2; display:flex; align-items:center; justify-content:center; }
+
+.toy-showcase {
+  width:420px; height:420px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);
+  border-radius:40% 60% 55% 45% / 45% 40% 60% 55%;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  animation:morph 8s ease-in-out infinite, float 4s ease-in-out infinite;
+  box-shadow:0 30px 60px rgba(76,201,240,0.3);
+}
+@keyframes morph {
+  0%,100%{border-radius:40% 60% 55% 45% / 45% 40% 60% 55%}
+  33%{border-radius:60% 40% 45% 55% / 55% 60% 40% 45%}
+  66%{border-radius:50% 50% 60% 40% / 40% 60% 50% 50%}
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+.showcase-icon { font-size:120px; animation:wiggle 2s ease-in-out infinite; }
+@keyframes wiggle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+.toy-float {
+  position:absolute; background:white; border-radius:20px;
+  padding:12px 18px; display:flex; align-items:center; gap:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.12);
+  font-weight:800; font-size:14px; white-space:nowrap;
+  animation:float-badge 3s ease-in-out infinite;
+}
+.toy-float.tf1 { top:20px; left:-40px; animation-delay:0s; background:var(--yellow); }
+.toy-float.tf2 { bottom:60px; left:-50px; animation-delay:1s; background:var(--pink); }
+.toy-float.tf3 { top:80px; right:-40px; animation-delay:0.5s; background:var(--green); }
+@keyframes float-badge { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+
+.marquee-wrap { background:var(--orange); padding:14px 0; overflow:hidden; position:relative; z-index:2; }
+.marquee-track {
+  display:flex; gap:3rem;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap; width:max-content;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item { display:flex; align-items:center; gap:12px; font-family:'Fredoka One',cursive; font-size:18px; color:white; letter-spacing:0.5px; }
+.marquee-star { color:var(--yellow); font-size:14px; }
+
+.categories { padding:5rem 4rem; position:relative; z-index:1; }
+
+.section-title { font-family:'Fredoka One',cursive; font-size:clamp(32px,5vw,52px); text-align:center; margin-bottom:0.5rem; line-height:1.1; }
+.section-sub { text-align:center; font-size:17px; color:#777; font-weight:600; margin-bottom:3rem; }
+
+.cat-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem; }
+
+.cat-card {
+  border-radius:24px; padding:2rem 1rem; text-align:center;
+  cursor:pointer; transition:transform 0.2s, box-shadow 0.2s;
+  border:3px solid transparent; position:relative; overflow:hidden;
+}
+.cat-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity 0.2s; background:rgba(255,255,255,0.3); }
+.cat-card:hover { transform:translateY(-8px) rotate(1deg); box-shadow:0 16px 40px rgba(0,0,0,0.12); }
+.cat-card:hover::before { opacity:1; }
+.cat-card.c1{background:#FFE4CC} .cat-card.c2{background:#CCF0FF} .cat-card.c3{background:#E8D5FF} .cat-card.c4{background:#D5FFE8} .cat-card.c5{background:#FFD5E8}
+
+.cat-icon { font-size:52px; margin-bottom:1rem; display:block; }
+.cat-name { font-family:'Fredoka One',cursive; font-size:18px; color:var(--dark); margin-bottom:4px; }
+.cat-count { font-size:13px; color:#888; font-weight:600; }
+
+.products { padding:2rem 4rem 5rem; position:relative; z-index:1; }
+.section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:2.5rem; }
+.see-all {
+  font-family:'Fredoka One',cursive; font-size:16px; color:var(--orange);
+  text-decoration:none; display:flex; align-items:center; gap:6px;
+  transition:gap 0.2s; background:none; border:none; cursor:pointer;
+}
+.see-all:hover { gap:12px; }
+
+.products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+
+.prod-card {
+  background:white; border-radius:28px; overflow:hidden;
+  border:3px solid #f0f0f0;
+  transition:transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  cursor:pointer; position:relative;
+}
+.prod-card:hover { transform:translateY(-8px) rotate(-0.5deg); box-shadow:0 20px 40px rgba(0,0,0,0.1); border-color:var(--yellow); }
+
+.prod-img { height:200px; display:flex; align-items:center; justify-content:center; font-size:80px; position:relative; }
+.prod-badge { position:absolute; top:12px; left:12px; font-family:'Fredoka One',cursive; font-size:13px; padding:5px 12px; border-radius:100px; color:white; }
+.wish-btn {
+  position:absolute; top:12px; right:12px;
+  width:36px; height:36px; background:white; border-radius:50%;
+  border:2px solid #eee; display:flex; align-items:center; justify-content:center;
+  font-size:16px; cursor:pointer; transition:transform 0.2s, border-color 0.2s; color:#ccc;
+}
+.wish-btn:hover { transform:scale(1.2); border-color:var(--red); color:var(--red); }
+
+.prod-info { padding:1.2rem; }
+.age-tag { font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#aaa; margin-bottom:6px; }
+.prod-name { font-family:'Fredoka One',cursive; font-size:20px; color:var(--dark); margin-bottom:8px; line-height:1.2; }
+.prod-stars { display:flex; align-items:center; gap:4px; margin-bottom:12px; font-size:13px; }
+.prod-stars .star { color:var(--yellow); }
+.prod-stars .count { color:#aaa; font-weight:600; }
+.prod-footer { display:flex; align-items:center; justify-content:space-between; }
+.prod-price { font-family:'Fredoka One',cursive; font-size:24px; color:var(--orange); }
+.add-cart {
+  background:var(--dark); color:white; border:none; border-radius:100px;
+  padding:10px 18px; font-family:'Fredoka One',cursive; font-size:15px;
+  cursor:pointer; display:flex; align-items:center; gap:6px;
+  transition:background 0.2s, transform 0.15s;
+  box-shadow:0 4px 0 rgba(0,0,0,0.2);
+}
+.add-cart:hover { background:var(--orange); transform:translateY(-2px); }
+.add-cart:active { transform:translateY(2px); box-shadow:none; }
+
+.why { background:var(--dark); padding:5rem 4rem; position:relative; z-index:1; overflow:hidden; }
+.why::before {
+  content:''; position:absolute;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle,var(--purple) 0%,transparent 70%);
+  opacity:0.15; top:-150px; right:-100px;
+}
+.why .section-title { color:white; }
+.why .section-sub { color:rgba(255,255,255,0.5); }
+
+.why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:3rem; }
+.why-card {
+  background:rgba(255,255,255,0.06); border:2px solid rgba(255,255,255,0.1);
+  border-radius:24px; padding:2rem 1.5rem; text-align:center;
+  transition:transform 0.2s, background 0.2s;
+}
+.why-card:hover { transform:translateY(-6px); background:rgba(255,255,255,0.1); }
+.why-icon-wrap {
+  width:72px; height:72px; border-radius:20px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:30px; margin:0 auto 1.2rem;
+}
+.why-card h3 { font-family:'Fredoka One',cursive; font-size:20px; color:white; margin-bottom:8px; }
+.why-card p { font-size:14px; color:rgba(255,255,255,0.5); font-weight:600; line-height:1.6; }
+
+.reviews { padding:5rem 4rem; background:var(--cream); position:relative; z-index:1; }
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+.review-card {
+  background:white; border-radius:24px; padding:2rem;
+  border:3px solid transparent; transition:border-color 0.2s, transform 0.2s;
+}
+.review-card:nth-child(1){border-color:var(--yellow)}
+.review-card:nth-child(2){border-color:var(--blue)}
+.review-card:nth-child(3){border-color:var(--green)}
+.review-card:hover { transform:translateY(-4px); }
+.review-stars { color:var(--yellow); font-size:18px; margin-bottom:1rem; }
+.review-text { font-size:16px; font-weight:600; line-height:1.7; color:var(--dark); margin-bottom:1.5rem; }
+.reviewer { display:flex; align-items:center; gap:12px; }
+.reviewer-avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:white; font-family:'Fredoka One',cursive; }
+.reviewer-name { font-family:'Fredoka One',cursive; font-size:17px; color:var(--dark); }
+.reviewer-sub { font-size:12px; color:#aaa; font-weight:600; }
+
+.cta-banner {
+  margin:0 4rem 5rem;
+  background:linear-gradient(135deg,var(--orange) 0%,var(--red) 100%);
+  border-radius:36px; padding:4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative; overflow:hidden; z-index:1;
+}
+.cta-banner::before { content:'🎁'; position:absolute; font-size:200px; right:3rem; top:50%; transform:translateY(-50%) rotate(10deg); opacity:0.15; }
+.cta-banner h2 { font-family:'Fredoka One',cursive; font-size:clamp(28px,4vw,48px); color:white; margin-bottom:0.5rem; line-height:1.1; }
+.cta-banner p { font-size:17px; color:rgba(255,255,255,0.8); font-weight:600; }
+.cta-right { display:flex; flex-direction:column; align-items:flex-end; gap:1rem; }
+.btn-white {
+  background:white; color:var(--orange);
+  font-family:'Fredoka One',cursive; font-size:18px;
+  padding:14px 32px; border-radius:100px; border:none; cursor:pointer;
+  display:flex; align-items:center; gap:8px;
+  transition:transform 0.15s; box-shadow:0 6px 0 rgba(0,0,0,0.15); white-space:nowrap;
+}
+.btn-white:hover { transform:translateY(-3px); }
+.btn-white:active { transform:translateY(3px); box-shadow:none; }
+.code-badge {
+  background:rgba(255,255,255,0.2); color:white;
+  font-family:'Fredoka One',cursive; font-size:16px;
+  padding:8px 20px; border-radius:100px;
+  border:2px dashed rgba(255,255,255,0.5); letter-spacing:2px;
+}
+
+footer { background:var(--dark); padding:4rem; color:rgba(255,255,255,0.6); }
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem; padding-bottom:3rem;
+  border-bottom:2px solid rgba(255,255,255,0.08);
+}
+.footer-brand p { font-size:14px; font-weight:600; max-width:280px; line-height:1.7; margin:1rem 0 1.5rem; color:rgba(255,255,255,0.45); }
+.footer-social { display:flex; gap:10px; }
+.social-btn {
+  width:38px; height:38px; border-radius:12px;
+  border:2px solid rgba(255,255,255,0.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; color:rgba(255,255,255,0.4);
+  cursor:pointer; transition:border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.social-btn:hover { border-color:var(--yellow); color:var(--yellow); transform:translateY(-3px); }
+.footer-col h4 { font-family:'Fredoka One',cursive; font-size:18px; color:white; margin-bottom:1.2rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:8px; }
+.footer-col ul a { text-decoration:none; font-size:14px; font-weight:600; color:rgba(255,255,255,0.45); transition:color 0.2s; }
+.footer-col ul a:hover { color:var(--yellow); }
+.footer-bottom { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:600; }
+
+.fade-up { opacity:0; transform:translateY(30px); transition:opacity 0.6s, transform 0.6s; }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="bg-shapes">
+  <div class="shape"></div><div class="shape"></div>
+  <div class="shape"></div><div class="shape"></div>
+</div>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🧸</div>
+    Wobbly<span class="dot">!</span>
+  </div>
+  <ul>
+    <li><a href="#">Toys</a></li>
+    <li><a href="#">By Age</a></li>
+    <li><a href="#">Deals</a></li>
+    <li><a href="#">Gift Ideas</a></li>
+  </ul>
+  <button class="nav-btn"><i class="fa-solid fa-cart-shopping"></i> Cart (3)</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge"><i class="fa-solid fa-bolt"></i> New arrivals just dropped!</div>
+    <h1>Let the<br><span class="word-fun">fun</span> &amp;<br><span class="word-play">play</span> begin!</h1>
+    <p class="hero-desc">Discover toys that spark imagination, grow little minds, and keep smiles going all day long. 🎉</p>
+    <div class="hero-actions">
+      <button class="btn-big btn-orange"><i class="fa-solid fa-rocket"></i> Shop Now</button>
+      <button class="btn-big btn-outline"><i class="fa-solid fa-gift"></i> Gift Ideas</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="toy-showcase">
+      <span class="showcase-icon">🚀</span>
+      <div class="toy-float tf1"><i class="fa-solid fa-star" style="color:var(--orange)"></i> Top Rated</div>
+      <div class="toy-float tf2"><i class="fa-solid fa-truck" style="color:var(--purple)"></i> Free Shipping</div>
+      <div class="toy-float tf3"><i class="fa-solid fa-shield-halved" style="color:var(--dark)"></i> Safe &amp; Certified</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> FREE SHIPPING OVER $40</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> SAFE &amp; NON-TOXIC MATERIALS</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> 30-DAY HAPPY RETURN POLICY</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> LOVED BY 500K+ FAMILIES</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> FREE SHIPPING OVER $40</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> SAFE &amp; NON-TOXIC MATERIALS</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> 30-DAY HAPPY RETURN POLICY</div>
+    <div class="marquee-item"><i class="fa-solid fa-star marquee-star"></i> LOVED BY 500K+ FAMILIES</div>
+  </div>
+</div>
+
+<section class="categories fade-up">
+  <p class="section-title">Shop by Category 🎯</p>
+  <p class="section-sub">Something magical for every little one</p>
+  <div class="cat-grid">
+    <div class="cat-card c1"><span class="cat-icon">🚗</span><p class="cat-name">Vehicles</p><p class="cat-count">84 toys</p></div>
+    <div class="cat-card c2"><span class="cat-icon">🧩</span><p class="cat-name">Puzzles</p><p class="cat-count">62 toys</p></div>
+    <div class="cat-card c3"><span class="cat-icon">🪆</span><p class="cat-name">Dolls</p><p class="cat-count">71 toys</p></div>
+    <div class="cat-card c4"><span class="cat-icon">🎨</span><p class="cat-name">Art &amp; Craft</p><p class="cat-count">55 toys</p></div>
+    <div class="cat-card c5"><span class="cat-icon">🦸</span><p class="cat-name">Action Figures</p><p class="cat-count">48 toys</p></div>
+  </div>
+</section>
+
+<section class="products fade-up">
+  <div class="section-header">
+    <p class="section-title">✨ Best Sellers</p>
+    <button class="see-all">See all toys <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <div class="products-grid">
+    <div class="prod-card">
+      <div class="prod-img" style="background:linear-gradient(135deg,#CCF0FF,#E8D5FF)">
+        🚂
+        <span class="prod-badge" style="background:var(--orange)">HOT</span>
+        <button class="wish-btn"><i class="fa-solid fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <p class="age-tag"><i class="fa-solid fa-child"></i> Ages 3–7</p>
+        <p class="prod-name">Choo-Choo Train Set</p>
+        <div class="prod-stars">
+          <span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span>
+          <span class="count">(1,204)</span>
+        </div>
+        <div class="prod-footer"><span class="prod-price">$34.99</span><button class="add-cart"><i class="fa-solid fa-plus"></i> Add</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:linear-gradient(135deg,#FFE4CC,#FFD5E8)">
+        🧸
+        <span class="prod-badge" style="background:var(--purple)">NEW</span>
+        <button class="wish-btn"><i class="fa-solid fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <p class="age-tag"><i class="fa-solid fa-child"></i> Ages 1+</p>
+        <p class="prod-name">Snuggle Bear Plushie</p>
+        <div class="prod-stars">
+          <span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-regular fa-star"></i></span>
+          <span class="count">(876)</span>
+        </div>
+        <div class="prod-footer"><span class="prod-price">$24.99</span><button class="add-cart"><i class="fa-solid fa-plus"></i> Add</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:linear-gradient(135deg,#D5FFE8,#CCF0FF)">
+        🎨
+        <span class="prod-badge" style="background:var(--green);color:var(--dark)">SALE</span>
+        <button class="wish-btn"><i class="fa-solid fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <p class="age-tag"><i class="fa-solid fa-child"></i> Ages 4–10</p>
+        <p class="prod-name">Rainbow Art Studio Kit</p>
+        <div class="prod-stars">
+          <span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span>
+          <span class="count">(2,341)</span>
+        </div>
+        <div class="prod-footer"><span class="prod-price">$19.99</span><button class="add-cart"><i class="fa-solid fa-plus"></i> Add</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:linear-gradient(135deg,#E8D5FF,#FFD5E8)">
+        🚀
+        <button class="wish-btn"><i class="fa-solid fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <p class="age-tag"><i class="fa-solid fa-child"></i> Ages 6–12</p>
+        <p class="prod-name">Space Explorer Rocket</p>
+        <div class="prod-stars">
+          <span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star"></i></span><span class="star"><i class="fa-solid fa-star-half-stroke"></i></span>
+          <span class="count">(643)</span>
+        </div>
+        <div class="prod-footer"><span class="prod-price">$49.99</span><button class="add-cart"><i class="fa-solid fa-plus"></i> Add</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why fade-up">
+  <p class="section-title">Why Wobbly? 💛</p>
+  <p class="section-sub">Parents trust us. Kids love us.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon-wrap" style="background:rgba(255,217,61,0.15)"><i class="fa-solid fa-shield-halved" style="color:var(--yellow)"></i></div>
+      <h3>100% Safe</h3>
+      <p>Every toy is tested to meet strict safety standards. No nasty chemicals, ever.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap" style="background:rgba(76,201,240,0.15)"><i class="fa-solid fa-truck-fast" style="color:var(--blue)"></i></div>
+      <h3>Fast Delivery</h3>
+      <p>Order before 3pm and get your toys the very next day. Happy smiles, fast!</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap" style="background:rgba(6,214,160,0.15)"><i class="fa-solid fa-recycle" style="color:var(--green)"></i></div>
+      <h3>Eco-Friendly</h3>
+      <p>We use sustainable materials and packaging that are kind to our planet.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap" style="background:rgba(255,107,53,0.15)"><i class="fa-solid fa-headset" style="color:var(--orange)"></i></div>
+      <h3>Happy Support</h3>
+      <p>Our friendly team is here 7 days a week to help with any questions you have.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews fade-up">
+  <p class="section-title">Happy Families 💬</p>
+  <p class="section-sub">Don't just take our word for it!</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <p class="review-text">"My daughter absolutely loves the art studio kit! She's been painting non-stop for two weeks. Best purchase this year!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:var(--orange)">S</div>
+        <div><p class="reviewer-name">Sarah M.</p><p class="reviewer-sub"><i class="fa-solid fa-location-dot" style="font-size:10px"></i> Mom of 2 · New York</p></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <p class="review-text">"The train set is incredible quality. My son plays with it every single morning. It came so fast and packaged beautifully!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:var(--blue)">J</div>
+        <div><p class="reviewer-name">James K.</p><p class="reviewer-sub"><i class="fa-solid fa-location-dot" style="font-size:10px"></i> Dad · Chicago</p></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <p class="review-text">"Bought the plushie as a gift and my niece won't let go of it! So soft and so well made. Will absolutely order again!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:var(--purple)">L</div>
+        <div><p class="reviewer-name">Linda R.</p><p class="reviewer-sub"><i class="fa-solid fa-location-dot" style="font-size:10px"></i> Auntie · London</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner fade-up">
+  <div>
+    <h2>Get 20% off your<br>first order! 🎁</h2>
+    <p>Use the code below at checkout and start playing today.</p>
+  </div>
+  <div class="cta-right">
+    <button class="btn-white"><i class="fa-solid fa-rocket"></i> Shop &amp; Save Now</button>
+    <div class="code-badge">WOBBLY20</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="font-family:'Fredoka One',cursive;font-size:28px;color:var(--yellow)">Wobbly!</div>
+      <p>Bringing joy to little ones everywhere. Safe, fun, and made with love for curious kids and happy families.</p>
+      <div class="footer-social">
+        <div class="social-btn"><i class="fa-brands fa-instagram"></i></div>
+        <div class="social-btn"><i class="fa-brands fa-tiktok"></i></div>
+        <div class="social-btn"><i class="fa-brands fa-facebook"></i></div>
+        <div class="social-btn"><i class="fa-brands fa-youtube"></i></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">All Toys</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Sale</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>By Age</h4>
+      <ul>
+        <li><a href="#">Baby (0–2)</a></li>
+        <li><a href="#">Toddler (2–4)</a></li>
+        <li><a href="#">Kids (5–8)</a></li>
+        <li><a href="#">Tweens (9–12)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Safety Info</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wobbly Toys Inc. — Making childhood magical.</span>
+    <span>Made with <i class="fa-solid fa-heart" style="color:var(--red)"></i> for kids everywhere</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.add-cart').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓ Added!';
+      this.style.background = 'var(--green)';
+      setTimeout(() => { this.innerHTML = '<i class="fa-solid fa-plus"></i> Add'; this.style.background = ''; }, 1500);
+    });
+  });
+
+  document.querySelectorAll('.wish-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const active = this.style.color === 'var(--red)';
+      this.style.color = active ? '' : 'var(--red)';
+      this.style.borderColor = active ? '' : 'var(--red)';
+    });
+  });
+</script>
+</body>
+</html>
